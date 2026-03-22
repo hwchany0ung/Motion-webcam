@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  security-cam:
+    build: .
+    container_name: security-cam
+    network_mode: "host"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CAMERA_IP=${CAMERA_IP}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+    privileged: true
+    restart: always
